@@ -77,6 +77,13 @@
       overflow: hidden;
     }
     #ad-top { grid-row: 1; grid-column: 1; }
+
+    /* 광고가 없을 때 광고 자리에 보이는 짧은 소개 글 */
+    .slot-intro { color: #33445a; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; }
+    #ad-top .slot-intro { margin: 0; padding: 0 12px; text-align: center; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .ad-rail .slot-intro h1, .ad-rail .slot-intro h2 { font-size: 16px; margin: 0 0 8px; }
+    .ad-rail .slot-intro p { margin: 0 0 10px; }
+    .slot-intro a { color: #2563eb; }
     .ad-rail { display: none; }
 
     #game {
@@ -170,8 +177,16 @@
 </head>
 <body>
   <div id="layout">
-    <aside id="ad-top" class="ad-slot" data-ad-kind="top" aria-label="광고"></aside>
-    <aside id="ad-left" class="ad-slot ad-rail" data-ad-kind="rail" aria-label="광고"></aside>
+    <aside id="ad-top" class="ad-slot" data-ad-kind="top">
+      <p class="slot-intro"><strong>연이음</strong> · 시작 단어와 끝 단어 사이를 단어 카드로 잇는 하루 한 판 퍼즐 · <a href="/guide/">플레이 가이드</a></p>
+    </aside>
+    <aside id="ad-left" class="ad-slot ad-rail" data-ad-kind="rail">
+      <div class="slot-intro">
+        <h1>연이음</h1>
+        <p>매일 한국 시간 자정에 새 퍼즐이 나오는 단어 연결 게임입니다. 손패의 카드를 끌어다 시작과 끝 사이에 놓고, 이웃한 단어끼리 관계가 있도록 이어 보세요.</p>
+        <p><a href="/guide/">플레이 가이드</a><br><a href="/guide/tips/">공략 팁</a><br><a href="/faq/">자주 묻는 질문</a></p>
+      </div>
+    </aside>
     <main id="game">
       <canvas id="unity-canvas" tabindex="-1" role="img"
         aria-label="연이음(Yeonieum) 게임 화면. 단어 카드를 이어 오늘의 퍼즐을 푸는 게임입니다."></canvas>
@@ -181,7 +196,14 @@
       <div id="unity-warning"></div>
       <noscript><p>연이음(Yeonieum)은 브라우저에서 실행되는 단어 연결 퍼즐 게임입니다. 플레이하려면 자바스크립트를 켜 주세요. <a href="/">게임 소개 보기</a></p></noscript>
     </main>
-    <aside id="ad-right" class="ad-slot ad-rail" data-ad-kind="rail" aria-label="광고"></aside>
+    <aside id="ad-right" class="ad-slot ad-rail" data-ad-kind="rail">
+      <div class="slot-intro">
+        <h2>개발일지</h2>
+        <p><a href="/devlog/daily-puzzle-generator/">오늘의 퍼즐은 어떻게 만들어질까</a></p>
+        <p><a href="/devlog/word-graph/">단어 80개, 관계 543쌍</a></p>
+        <p><a href="/devlog/">전체 보기</a> · <a href="/">게임 소개</a></p>
+      </div>
+    </aside>
   </div>
 
   <script>
@@ -190,9 +212,11 @@
     // 비어 있으면 광고 자리만 비워 두고 아무것도 불러오지 않는다.
     // ---------------------------------------------------------------
     var ADSENSE_CLIENT = "ca-pub-8936569039879498";
-    var AD_SLOT_TOP_MOBILE = "9544752796";  // 위쪽 띠 320x50 (yeonieum-top-mobile)
-    var AD_SLOT_TOP_WIDE = "6347918824";    // 위쪽 띠 728x90, 폭 728px 이상 (yeonieum-top-wide)
-    var AD_SLOT_RAIL = "2607984360";        // 좌우 세로 160x600, 양쪽 같은 단위 (yeonieum-rail)
+    // 애드센스 사이트 재심사 중에는 광고 단위를 비워 둔다(캔버스뿐인 화면에 빈 광고 자리가 보이지 않게).
+    // 승인 메일을 받으면 아래 주석의 ID를 다시 넣는다. 비어 있는 동안 광고 자리에는 게임 소개 글이 보인다.
+    var AD_SLOT_TOP_MOBILE = "";  // 승인 후: "9544752796" 위쪽 띠 320x50 (yeonieum-top-mobile)
+    var AD_SLOT_TOP_WIDE = "";    // 승인 후: "6347918824" 위쪽 띠 728x90, 폭 728px 이상 (yeonieum-top-wide)
+    var AD_SLOT_RAIL = "";        // 승인 후: "2607984360" 좌우 세로 160x600, 양쪽 같은 단위 (yeonieum-rail)
 
     (function setupAds() {
       if (!ADSENSE_CLIENT) return;
@@ -213,6 +237,7 @@
           var slotId = unit[0];
           if (!slotId) continue;
           var size = [unit[1], unit[2]];
+          el.textContent = ""; // 광고가 들어오면 그 자리의 소개 글을 비운다
           var ins = document.createElement("ins");
           ins.className = "adsbygoogle";
           ins.style.display = "inline-block";
