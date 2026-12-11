@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한국 시간 자정과 선착순 랭킹 - 연이음 (Yeonieum)</title>
+  <meta name="description" content="연이음의 하루는 언제 시작될까. 기기 시계 대신 서버 시간을 쓰게 된 이유, 퍼즐 번호를 날짜로 바꾸며 겪은 전환 작업, 점수 랭킹을 선착순 랭킹으로 바꾼 과정, 출석 달력 이야기.">
+  <link rel="canonical" href="https://miniron-v.github.io/devlog/kst-midnight-ranking/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="한국 시간 자정과 선착순 랭킹">
+  <meta property="og:description" content="연이음의 하루는 언제 시작될까. 기기 시계 대신 서버 시간을 쓰게 된 이유, 퍼즐 번호를 날짜로 바꾸며 겪은 전환 작업, 점수 랭킹을 선착순 랭킹으로 바꾼 과정, 출석 달력 이야기.">
+  <meta property="og:url" content="https://miniron-v.github.io/devlog/kst-midnight-ranking/">
+  <meta property="og:image" content="https://miniron-v.github.io/assets/logo.png">
+  <meta name="google-adsense-account" content="ca-pub-8936569039879498">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8936569039879498" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "한국 시간 자정과 선착순 랭킹", "description": "연이음의 하루는 언제 시작될까. 기기 시계 대신 서버 시간을 쓰게 된 이유, 퍼즐 번호를 날짜로 바꾸며 겪은 전환 작업, 점수 랭킹을 선착순 랭킹으로 바꾼 과정, 출석 달력 이야기.", "datePublished": "2026-12-11", "inLanguage": "ko", "author": {"@type": "Organization", "name": "연이음 팀", "url": "https://miniron-v.github.io/about/"}, "mainEntityOfPage": "https://miniron-v.github.io/devlog/kst-midnight-ranking/"}</script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <nav class="topnav" aria-label="사이트 메뉴"><div class="inner"><a class="brand" href="/">연이음</a><a href="/">소개</a><a href="/guide/">플레이 가이드</a><a href="/guide/tips/">공략 팁</a><a href="/faq/">FAQ</a><a href="/devlog/" aria-current="page">개발일지</a><a href="/about/">만든 사람들</a><a class="nav-play" href="/yeonieum/">플레이</a></div></nav>
+  <main class="wrap">
+    <p class="breadcrumb"><a href="/">홈</a> › <a href="/devlog/">개발일지</a></p>
+    <section class="doc">
+      <article>
+        <h1>한국 시간 자정과 선착순 랭킹</h1>
+        <p class="meta">2026. 12. 11. · 연이음 팀</p>
+        <p class="lead">하루 한 판 게임에서 가장 먼저 정해야 하는 것은 "하루가 언제 바뀌는가"입니다. 단순해 보이는 이 질문 때문에 연이음은 몇 번이나 구조를 바꿨습니다. 이 글은 날짜 경계, 서버 시간, 그리고 랭킹 방식이 어떻게 지금의 모양이 되었는지 정리한 기록입니다.</p>
+
+        <h2>처음: 랭킹 보드가 하루를 정했다</h2>
+        <p>8월 말 오늘의 퍼즐 생성기를 처음 붙였을 때, 퍼즐의 시드는 랭킹 보드에서 가져왔습니다. 랭킹 서비스는 정해진 시각마다 보드를 초기화하고 새 "버전 번호"를 붙이는데, 이 번호를 그대로 퍼즐의 시드로 쓴 것입니다. 랭킹이 바뀌는 순간 퍼즐도 바뀌니, 둘이 어긋날 일이 없다는 장점이 있었습니다.</p>
+        <p>문제는 버전 번호를 가져오지 못할 때였습니다. 네트워크가 불안하거나 로그인이 늦으면 퍼즐을 만들 수 없습니다. 그래서 대체 시드를 따로 두었는데, 처음에는 이 대체 시드의 날짜 경계가 랭킹 초기화 시각과 맞지 않았습니다. 10월에 대체 시드의 날짜 경계를 <strong>한국 시간 자정</strong>으로 고치면서, 랭킹 초기화(매일 00:00 KST, 즉 협정 세계시 15:00)와 같은 기준을 쓰게 됐습니다.</p>
+
+        <h2>기기 시계를 믿을 수 없는 이유</h2>
+        <p>대체 시드를 만들 때도 결국 "지금 몇 시인가"를 알아야 합니다. 가장 쉬운 방법은 기기 시계를 읽는 것이지만, 두 가지 문제가 있습니다.</p>
+        <ul>
+          <li><strong>바꿀 수 있다.</strong> 기기 시계를 하루 뒤로 돌리면 내일 퍼즐을 미리 볼 수 있습니다. 선착순 랭킹이 있는 게임에서 이건 치명적입니다.</li>
+          <li><strong>틀릴 수 있다.</strong> 시계가 몇 분만 어긋나 있어도 자정 근처에서 다른 사람과 다른 퍼즐을 보게 됩니다.</li>
+        </ul>
+        <p>그래서 10월 말, 날짜를 정하는 일을 서버로 옮겼습니다. 게임은 시작할 때 서버에 한 번 물어 지금 시각, 한국 시간 기준 날짜, 오늘의 퍼즐 번호, 다음 자정 시각을 받아옵니다. 그 뒤로는 기기 안의 스톱워치로 흐른 시간만 더해 현재 시각을 계산합니다. 기기 시계를 아무리 바꿔도 스톱워치는 영향을 받지 않습니다. 다음 자정이 지나면 서버에 다시 물어 새 날짜를 받습니다.</p>
+        <p>서버의 답도 그대로 믿지는 않습니다. 받은 시각으로 한국 날짜와 다음 자정을 직접 다시 계산해 보고, 서버가 보낸 값과 다르면 그 응답은 버립니다. 서버에 연결할 수 없을 때는 퍼즐을 억지로 만들지 않고, 다시 시도하라는 안내를 띄웁니다.</p>
+
+        <h2>퍼즐 번호를 날짜로 바꾸던 날</h2>
+        <p>서버로 옮기면서 퍼즐 번호도 바꿨습니다. 이전에는 랭킹 보드의 버전 번호, 즉 사람이 읽기 어려운 긴 숫자였는데, 이제는 <strong>"20261211"처럼 한국 날짜 그 자체</strong>를 퍼즐 번호로 씁니다. 날짜만 알면 그날의 퍼즐이 정해지니 훨씬 단순합니다.</p>
+        <p>까다로운 건 전환하는 날이었습니다. 새 방식을 10월 31일에 배포하면, 그날 아침 이미 옛 방식으로 퍼즐을 푼 사람들과 오후에 새 방식으로 들어온 사람들이 서로 다른 퍼즐을 보게 됩니다. 그래서 10월 31일 하루만은 서버가 옛 버전 번호를 그대로 돌려주도록 예외를 두고, 11월 1일부터 날짜 기준으로 넘어가게 했습니다. 그날 이미 퍼즐을 푼 사람의 기록이 끊기지 않게 하려는 처리였습니다.</p>
+
+        <h2>점수 랭킹에서 선착순 랭킹으로</h2>
+        <p>게임잼 때의 랭킹은 점수 순이었습니다. 연속 도전 모드에서는 스테이지를 넘을수록 점수가 쌓이니 점수로 줄을 세우는 게 자연스러웠습니다. 하지만 오늘의 퍼즐은 모두가 같은 문제를 한 번 푸는 구조라 점수 차이가 크게 나지 않습니다.</p>
+        <p>10월 초, 랭킹을 <strong>선착순</strong>으로 바꿨습니다. 퍼즐을 성공한 뒤 닉네임을 등록한 순서대로 순위가 정해집니다. 내부적으로는 등록한 시각(밀리초 단위)을 점수로 저장하고, 작은 값이 위로 오도록 정렬합니다. 한 사람은 하루에 한 번만 등록할 수 있고, 이미 등록했다면 다시 등록해도 처음 자리가 그대로 유지됩니다. 몇 번 만에 풀었는지는 순위에는 쓰지 않고 기록으로만 함께 남깁니다.</p>
+        <p class="todo">선착순을 고른 이유(예: 자정에 모여서 푸는 재미, 제출 횟수 경쟁이 주는 부담 줄이기)를 팀의 말로 적어 주세요.</p>
+        <p>처음에는 랭킹에 마감 시각을 두었다가 같은 날 없앴습니다. 퍼즐이 바뀌는 자정에 보드가 초기화되니, 그 전까지는 언제 풀어도 오늘의 랭킹에 이름을 올릴 수 있습니다. 랭킹 화면도 1위부터 보여 주는 대신 내 순위를 중심으로 보여 주도록 바꿨습니다. 늦게 푼 사람도 자기 자리를 바로 확인할 수 있게 하려는 것입니다.</p>
+        <div class="todo-media">📷 필요한 이미지: 오늘의 랭킹 화면(닉네임은 가리거나 팀원 닉네임으로). 파일 위치 제안: <code>/assets/img/devlog-ranking.png</code></div>
+
+        <h2>출석 달력</h2>
+        <p>선착순 랭킹은 매일 초기화되니, 꾸준히 푸는 사람을 위한 기록도 필요했습니다. 그래서 같은 날 출석 달력을 만들었습니다. 달력은 일요일부터 토요일까지 한 주를 보여 주고, 날마다 네 가지 상태 중 하나로 표시합니다.</p>
+        <ul>
+          <li>아직 오지 않은 날(오늘 포함, 아직 풀지 않음)</li>
+          <li>지나갔지만 풀지 않은 날</li>
+          <li>푼 날</li>
+          <li>최단 거리로 푼 날</li>
+        </ul>
+        <p>달력 아래에는 출석한 날 중 최단 거리로 푼 날의 비율이 나옵니다. 출석 기록은 기기마다 만들어지는 익명 식별자에 연결해 서버에 저장하므로, 같은 브라우저라면 며칠이 지나도 이어집니다. 달력의 날짜 역시 퍼즐과 같은 한국 시간 자정을 경계로 계산합니다.</p>
+
+        <h2>정리</h2>
+        <ul>
+          <li>하루의 경계는 <strong>한국 시간 자정</strong> 하나로 통일했습니다. 퍼즐, 랭킹, 달력이 모두 이 기준을 따릅니다.</li>
+          <li>지금 시각은 <strong>서버</strong>가 알려 주고, 게임은 그 뒤에 흐른 시간만 셉니다.</li>
+          <li>랭킹은 <strong>선착순</strong>, 꾸준함은 <strong>달력</strong>이 기록합니다.</li>
+        </ul>
+
+        <p class="post-nav"><a href="/devlog/narrator/">← 이전 글: 썬구리의 대사 278줄</a><a href="/devlog/three-languages/">다음 글: 한국어 단어 게임을 세 언어로 →</a></p>
+      </article>
+    </section>
+    <footer><p><a href="/yeonieum/">게임 플레이</a> · <a href="/about/">만든 사람들</a> · <a href="/contact/">문의</a> · <a href="/privacy.html">개인정보처리방침</a></p><p>© 2026 연이음</p></footer>
+  </main>
+</body>
+</html>

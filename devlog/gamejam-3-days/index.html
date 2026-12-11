@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재밌넥 3일: 덱빌딩 실험에서 단어 퍼즐까지 - 연이음 (Yeonieum)</title>
+  <meta name="description" content="2026 넥슨 대학생 게임잼 &#x27;재밌넥&#x27;에서 연이음이 만들어진 3일의 기록. 단어 30개짜리 프로토타입, 상점과 유물을 넣었다가 모두 뺀 이유, 마지막 날의 랭킹 작업까지.">
+  <link rel="canonical" href="https://miniron-v.github.io/devlog/gamejam-3-days/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="재밌넥 3일: 덱빌딩 실험에서 단어 퍼즐까지">
+  <meta property="og:description" content="2026 넥슨 대학생 게임잼 &#x27;재밌넥&#x27;에서 연이음이 만들어진 3일의 기록. 단어 30개짜리 프로토타입, 상점과 유물을 넣었다가 모두 뺀 이유, 마지막 날의 랭킹 작업까지.">
+  <meta property="og:url" content="https://miniron-v.github.io/devlog/gamejam-3-days/">
+  <meta property="og:image" content="https://miniron-v.github.io/assets/logo.png">
+  <meta name="google-adsense-account" content="ca-pub-8936569039879498">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8936569039879498" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "재밌넥 3일: 덱빌딩 실험에서 단어 퍼즐까지", "description": "2026 넥슨 대학생 게임잼 '재밌넥'에서 연이음이 만들어진 3일의 기록. 단어 30개짜리 프로토타입, 상점과 유물을 넣었다가 모두 뺀 이유, 마지막 날의 랭킹 작업까지.", "datePublished": "2026-12-11", "inLanguage": "ko", "author": {"@type": "Organization", "name": "연이음 팀", "url": "https://miniron-v.github.io/about/"}, "mainEntityOfPage": "https://miniron-v.github.io/devlog/gamejam-3-days/"}</script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <nav class="topnav" aria-label="사이트 메뉴"><div class="inner"><a class="brand" href="/">연이음</a><a href="/">소개</a><a href="/guide/">플레이 가이드</a><a href="/guide/tips/">공략 팁</a><a href="/faq/">FAQ</a><a href="/devlog/" aria-current="page">개발일지</a><a href="/about/">만든 사람들</a><a class="nav-play" href="/yeonieum/">플레이</a></div></nav>
+  <main class="wrap">
+    <p class="breadcrumb"><a href="/">홈</a> › <a href="/devlog/">개발일지</a></p>
+    <section class="doc">
+      <article>
+        <h1>재밌넥 3일: 덱빌딩 실험에서 단어 퍼즐까지</h1>
+        <p class="meta">2026. 12. 11. · 연이음 팀</p>
+        <p class="lead">연이음의 첫 커밋은 2026년 7월 24일에 올라왔습니다. 그날부터 7월 26일까지 사흘 동안 저장소에는 200개가 넘는 커밋이 쌓였습니다. 이 글은 그 커밋 기록을 따라가며 게임잼 동안 무엇을 만들고, 무엇을 버렸는지 돌아본 기록입니다.</p>
+
+        <h2>첫째 날: "두 단어를 잇는다"는 한 줄에서 시작</h2>
+        <p class="todo">게임잼 주제와, 이 아이디어가 나온 회의 장면을 한두 문단으로 적어 주세요. (주제가 무엇이었는지, 누가 처음 제안했는지, 다른 후보 아이디어는 무엇이었는지)</p>
+        <p>첫날의 목표는 단순했습니다. 시작 카드와 끝 카드를 놓고, 그 사이에 카드를 끌어다 놓으면 연결 여부를 알려 주는 것. 첫 프로토타입에는 한글 명사 30개와 서로 비슷한 단어 쌍 37개가 들어 있었습니다. 작업 도중 "억지스러운 쌍"을 걷어 내는 커밋이 바로 이어진 걸 보면, 관계표를 어디까지 넓게 잡을지는 첫날부터 고민거리였습니다.</p>
+        <p>처음에는 카드를 놓는 순간마다 연결을 판정했습니다. 그런데 이렇게 하면 카드를 이리저리 옮겨 보기만 해도 정답이 드러납니다. 그래서 같은 날 판정 시점을 <strong>제출 버튼을 누를 때</strong>로 옮겼습니다. 생각하고, 놓고, 확신이 들 때 제출하는 지금의 흐름이 이때 정해졌습니다.</p>
+        <p>연결 피드백 방식도 몇 번 바뀌었습니다. 처음에는 카드 색을 바꿨다가, 카드 사이에 연결선을 그리는 방식으로 바꿨습니다. 카드 자체보다 "카드와 카드 사이"가 맞았는지가 중요한 게임이라, 판정 결과도 그 사이에 보여 주는 쪽이 자연스러웠습니다.</p>
+        <p>단어 데이터는 첫날 오후에 한 번 크게 개편됐습니다. 30개 단어를 여섯 개 분류로 묶고, 분류 사이를 몇몇 "다리" 단어로 잇는 구조입니다. 지금 오늘의 퍼즐에 쓰는 80단어 관계표의 뼈대가 이때 생겼습니다.</p>
+
+        <h2>둘째 날: 더하고, 더하고, 전부 뺐다</h2>
+        <p>둘째 날 커밋 기록은 가장 바쁩니다. 하루 동안 100개가 넘는 커밋이 올라왔습니다. 오전에는 게임을 "로그라이크 덱빌딩"에 가깝게 키우는 작업이 이어졌습니다.</p>
+        <ul>
+          <li>카드 점수를 하나씩 더해 가며 보여 주는 점수 연출</li>
+          <li>라운드 사이에 들르는 상점, 그리고 비용이 점점 오르는 리롤</li>
+          <li>점수를 불려 주는 유물(처음엔 '복주머니', 나중에 '토템'으로 이름이 바뀌었습니다)</li>
+          <li>카드팩</li>
+        </ul>
+        <p>같은 날 나레이터 UI, 사운드 매니저, 타이틀 화면의 단어 그래프 연출, 게임오버 화면도 붙었습니다. 단어 목록을 CSV 파일로 옮기고 카드에 이모지를 띄우기 시작한 것도 이날입니다.</p>
+        <p>그리고 둘째 날이 끝나기 전, 저장소에는 이런 커밋이 올라옵니다. <strong>"상점·유물(토템)·카드팩 기능 전면 삭제"</strong>. 하루 동안 만든 시스템을 통째로 들어낸 것입니다.</p>
+        <p class="todo">왜 뺐는지 팀의 기억으로 채워 주세요. (예: 플레이 테스트에서 사람들이 단어를 고민하기보다 점수 계산에 빠졌다, 남은 시간 안에 균형을 맞출 수 없었다 등)</p>
+        <p>돌이켜 보면 이 결정이 연이음의 성격을 정했습니다. 남은 것은 단어, 카드, 연결, 그리고 나레이터였습니다.</p>
+
+        <h2>셋째 날: 숫자를 사람에게 보여 주기</h2>
+        <p>마지막 날에는 게임 안의 값을 화면과 연결하는 작업이 많았습니다. 게임오버 화면과 랭킹 화면에 실제 점수를 연결했고, 게임오버 화면에서 기록을 등록한 뒤 타이틀 화면에서 순위를 보는 흐름을 만들었습니다. 설정 패널은 "진짜 완성"이라는 커밋 메시지가 붙을 때까지 몇 번을 다시 손봤고, 헤더 아이콘 간격이나 팝업 크기처럼 눈에 잘 띄지 않는 여백 조정도 줄줄이 이어졌습니다.</p>
+        <p>마지막으로 올라간 것은 "잘못된 단어 관계 제거" 커밋이었습니다. 제출 직전까지 관계표를 고치고 있었다는 뜻입니다.</p>
+        <div class="todo-media">📷 필요한 이미지: 게임잼 마지막 날 빌드의 스크린샷(목숨·스테이지가 보이는 화면)이 남아 있다면 지금 화면과 나란히 보여 주면 좋습니다. 파일 위치 제안: <code>/assets/img/devlog-jam-build.png</code></div>
+
+        <h2>게임잼이 끝난 뒤</h2>
+        <p>게임잼 버전의 연이음은 정해진 목숨을 들고 스테이지를 계속 넘어가는 게임이었습니다. 손패가 마음에 들지 않으면 목숨을 써서 카드를 더 뽑을 수 있었고, 스테이지를 시작할 때 카드를 버리고 새로 받을 수도 있었습니다. 게임잼 뒤 몇 주 동안은 이 버전을 다듬었습니다. 카드를 놓을 때마다 판정하던 흔적을 지우고 제출할 때 순서대로 검사하도록 바꿨고, 연결이 끊긴 카드마다 목숨을 깎던 규칙을 "제출 실패 한 번에 목숨 하나"로 바꿨습니다.</p>
+        <p>8월 말에는 방향이 크게 바뀝니다. 날짜를 기준으로 모두에게 같은 퍼즐을 만들어 주는 생성기가 들어왔고, 9월 초에는 목숨이 없는 일일 퍼즐 화면이 따로 생겼습니다. 지금 공개된 연이음은 이 일일 퍼즐 화면 하나로 이루어져 있습니다. 생성기 이야기는 <a href="/devlog/daily-puzzle-generator/">다음 글</a>에서 이어집니다.</p>
+
+        <h2>남은 교훈</h2>
+        <ul>
+          <li><strong>판정 시점이 게임의 성격을 바꾼다.</strong> 실시간 판정에서 제출 판정으로 바꾸자 "찍기"가 "추론"이 됐습니다.</li>
+          <li><strong>만든 것을 버리는 것도 진행이다.</strong> 하루치 작업을 지운 날이 가장 많이 나아간 날이었습니다.</li>
+          <li><strong>데이터는 끝까지 고친다.</strong> 단어 관계표는 마지막 커밋까지, 그리고 지금도 계속 고치고 있습니다.</li>
+        </ul>
+
+        <p class="post-nav"><a href="/devlog/">← 개발일지 목록</a><a href="/devlog/daily-puzzle-generator/">다음 글: 오늘의 퍼즐 생성기 →</a></p>
+      </article>
+    </section>
+    <footer><p><a href="/yeonieum/">게임 플레이</a> · <a href="/about/">만든 사람들</a> · <a href="/contact/">문의</a> · <a href="/privacy.html">개인정보처리방침</a></p><p>© 2026 연이음</p></footer>
+  </main>
+</body>
+</html>

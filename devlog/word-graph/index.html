@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>단어 80개, 관계 543쌍: 단어 관계표를 만든 방법 - 연이음 (Yeonieum)</title>
+  <meta name="description" content="연이음의 판정 기준인 단어 관계표 이야기. 20단어에서 80단어까지 7단계로 늘린 구조, 분류별 단어 수, 연결이 많은 허브 단어와 적은 단어, 관계를 넣고 뺀 기준을 정리했습니다.">
+  <link rel="canonical" href="https://miniron-v.github.io/devlog/word-graph/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="단어 80개, 관계 543쌍: 단어 관계표를 만든 방법">
+  <meta property="og:description" content="연이음의 판정 기준인 단어 관계표 이야기. 20단어에서 80단어까지 7단계로 늘린 구조, 분류별 단어 수, 연결이 많은 허브 단어와 적은 단어, 관계를 넣고 뺀 기준을 정리했습니다.">
+  <meta property="og:url" content="https://miniron-v.github.io/devlog/word-graph/">
+  <meta property="og:image" content="https://miniron-v.github.io/assets/logo.png">
+  <meta name="google-adsense-account" content="ca-pub-8936569039879498">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8936569039879498" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "단어 80개, 관계 543쌍: 단어 관계표를 만든 방법", "description": "연이음의 판정 기준인 단어 관계표 이야기. 20단어에서 80단어까지 7단계로 늘린 구조, 분류별 단어 수, 연결이 많은 허브 단어와 적은 단어, 관계를 넣고 뺀 기준을 정리했습니다.", "datePublished": "2026-12-11", "inLanguage": "ko", "author": {"@type": "Organization", "name": "연이음 팀", "url": "https://miniron-v.github.io/about/"}, "mainEntityOfPage": "https://miniron-v.github.io/devlog/word-graph/"}</script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <nav class="topnav" aria-label="사이트 메뉴"><div class="inner"><a class="brand" href="/">연이음</a><a href="/">소개</a><a href="/guide/">플레이 가이드</a><a href="/guide/tips/">공략 팁</a><a href="/faq/">FAQ</a><a href="/devlog/" aria-current="page">개발일지</a><a href="/about/">만든 사람들</a><a class="nav-play" href="/yeonieum/">플레이</a></div></nav>
+  <main class="wrap">
+    <p class="breadcrumb"><a href="/">홈</a> › <a href="/devlog/">개발일지</a></p>
+    <section class="doc">
+      <article>
+        <h1>단어 80개, 관계 543쌍: 단어 관계표를 만든 방법</h1>
+        <p class="meta">2026. 12. 11. · 연이음 팀</p>
+        <p class="lead">연이음에서 "이 두 단어는 이어진다"고 판정하는 기준은 인공지능도, 사전도 아닌 팀이 직접 만든 <strong>단어 관계표</strong>입니다. 이 글은 그 관계표가 어떤 모양인지, 어떤 기준으로 관계를 넣고 뺐는지 설명합니다.</p>
+
+        <h2>관계표의 모양</h2>
+        <p>관계표는 두 개의 파일로 이루어져 있습니다. 하나는 단어 목록이고, 다른 하나는 이어지는 단어 쌍 목록입니다. 단어 목록에는 단어마다 이모지 하나와 분류 하나가 붙어 있습니다. 쌍 목록은 방향이 없습니다. "나무–집"이 이어지면 "집–나무"도 이어집니다.</p>
+        <p>관계표는 단어 20개짜리부터 80개짜리까지 10개 단위로 7단계가 있습니다. 게임잼 때의 연속 도전 모드에서는 스테이지가 올라갈수록 큰 관계표를 쓰는 구조였고, 지금의 오늘의 퍼즐은 가장 큰 80단어 관계표를 씁니다. 단계별 크기는 다음과 같습니다.</p>
+        <table>
+          <thead><tr><th>단계</th><th>단어 수</th><th>이어지는 쌍</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>20</td><td>56</td></tr>
+            <tr><td>2</td><td>30</td><td>121</td></tr>
+            <tr><td>3</td><td>40</td><td>198</td></tr>
+            <tr><td>4</td><td>50</td><td>278</td></tr>
+            <tr><td>5</td><td>60</td><td>370</td></tr>
+            <tr><td>6</td><td>70</td><td>452</td></tr>
+            <tr><td>7 (오늘의 퍼즐)</td><td>80</td><td>543</td></tr>
+          </tbody>
+        </table>
+        <p>단어가 10개 늘 때마다 쌍은 그보다 훨씬 빠르게 늘어납니다. 새 단어 하나가 기존 단어 여럿과 이어지기 때문입니다.</p>
+
+        <h2>80개 단어는 무엇으로 이루어졌나</h2>
+        <p>80단어는 여덟 개 분류로 나뉩니다. 사물과 자연이 15개씩으로 가장 많고, 생물 14개, 장소 11개, 행동 10개, 사회 9개, 이동 4개, 음식 2개입니다. 분류는 단어를 고를 때 한쪽으로 치우치지 않게 하려는 장치일 뿐, 판정에는 쓰이지 않습니다. 같은 분류라도 이어지지 않는 단어가 많고, 분류가 달라도 이어지는 쌍이 많습니다.</p>
+        <p>단어는 누구나 한눈에 그림을 떠올릴 수 있는 일상 명사를 기준으로 골랐습니다. 새, 나무, 집, 돈, 비, 산처럼 짧고 구체적인 말이 대부분이고, 사랑, 위험, 정보처럼 추상적인 말은 일부러 몇 개만 넣었습니다. 모든 단어에 이모지가 하나씩 붙어야 하기 때문에, 알맞은 이모지가 없는 단어는 후보에서 빠지기도 했습니다.</p>
+        <div class="todo-media">📷 필요한 이미지(선택): 카드 여러 장을 늘어놓은 스크린샷, 또는 80단어 이모지 전체를 한 장에 모은 그림. 파일 위치 제안: <code>/assets/img/devlog-words.png</code></div>
+
+        <h2>허브 단어와 외로운 단어</h2>
+        <p>80단어가 이어진 개수는 평균 13.6개지만, 단어마다 차이가 큽니다.</p>
+        <ul>
+          <li><strong>연결이 많은 단어</strong>: 위험·돈(각 30개), 여행·물(각 26개), 아이·사진·도시·기계(각 20개)</li>
+          <li><strong>연결이 적은 단어</strong>: 알(7개), 과일·고기·구름·모래·채소(각 8개)</li>
+        </ul>
+        <p>위험과 돈이 많이 이어진 데는 이유가 있습니다. 거의 모든 사물, 장소, 행동은 돈이 들거나 위험할 수 있습니다. 반면 알은 새, 가축, 요리처럼 이어질 곳이 분명한 단어입니다. 연결이 많은 단어는 퍼즐에서 "다리" 역할을 하고, 연결이 적은 단어는 시작이나 끝에 걸렸을 때 퍼즐을 어렵게 만듭니다.</p>
+        <p>이 차이를 너무 크게 두면 허브 단어 하나로 모든 퍼즐이 풀려 버립니다. 반대로 모두 비슷하게 맞추면 단어마다의 개성이 사라집니다. 지금의 분포는 몇 번의 플레이 테스트를 거치며 조정한 결과입니다. <span class="todo">조정 과정에서 기억나는 사례가 있으면 추가해 주세요.</span></p>
+
+        <h2>관계를 넣는 기준</h2>
+        <p>관계를 넣을지 말지는 한 가지 질문으로 판단합니다. <strong>"한 단어를 들었을 때 다른 단어를 자연스럽게 떠올리는가?"</strong> 이 질문을 조금 더 풀면 이렇습니다.</p>
+        <ul>
+          <li><strong>넣는다</strong>: 한쪽이 다른 쪽의 재료, 장소, 결과, 쓰임새인 경우. 씨앗–나무, 나무–집, 집–도구, 농장–가축.</li>
+          <li><strong>넣지 않는다</strong>: 두 단어를 붙이면 다른 말이 되는 경우. 불–꽃(불꽃).</li>
+          <li><strong>넣지 않는다</strong>: 관용구나 비유로만 이어지는 경우. 돈–물(돈을 물 쓰듯).</li>
+          <li><strong>넣지 않는다</strong>: 한 단계를 건너뛴 경우. 물고기와 불은 요리를 거쳐야 이어집니다.</li>
+        </ul>
+        <p>이 기준이 완벽하지는 않습니다. 사람마다 떠올리는 장면이 다르기 때문입니다. 그래서 판정이 아쉬울 법한 쌍에는 나레이터가 따로 반응하도록 했습니다. 친구와 요리를 이으면 "친구를 요리하려고 하지 마세요."라는 말이 나오는 식입니다. 나레이터 이야기는 <a href="/devlog/narrator/">썬구리의 대사 278줄</a>에서 다룹니다.</p>
+
+        <h2>관계를 빼는 일</h2>
+        <p>관계표 작업의 절반은 빼는 일이었습니다. 저장소에는 "억지 유사쌍 교체", "잘못된 단어 관계 제거" 같은 커밋이 게임잼 첫날부터 마지막 날까지 이어집니다. 관계가 너무 많으면 아무 카드나 놓아도 이어지는 게임이 되고, 너무 적으면 정답이 하나뿐인 암기 게임이 됩니다.</p>
+        <p>관계를 넣고 뺄 때는 퍼즐의 모양도 함께 봅니다. 지금의 80단어 관계표에서는 어떤 두 단어를 골라도 세 걸음 안에 이어집니다. 단어 80개로 만들 수 있는 3,160쌍 가운데 바로 이어지는 쌍이 543개, 두 걸음 떨어진 쌍이 2,042개, 세 걸음 떨어진 쌍이 575개입니다. 이 숫자는 퍼즐 난이도와 바로 연결됩니다. 관계를 하나 넣으면 어떤 쌍은 세 걸음에서 두 걸음으로 가까워지고, 그만큼 그 쌍으로 만든 퍼즐은 쉬워집니다.</p>
+
+        <h2>플레이어의 제보</h2>
+        <p>관계표는 지금도 고치고 있습니다. 꼭 이어져야 한다고 생각하는 쌍이나 이어지면 이상한 쌍을 발견했다면 <a href="/contact/">문의 페이지</a>로 알려 주세요. 두 단어와 이유 한 줄이면 충분합니다.</p>
+
+        <p class="post-nav"><a href="/devlog/daily-puzzle-generator/">← 이전 글: 오늘의 퍼즐 생성기</a><a href="/devlog/narrator/">다음 글: 썬구리의 대사 278줄 →</a></p>
+      </article>
+    </section>
+    <footer><p><a href="/yeonieum/">게임 플레이</a> · <a href="/about/">만든 사람들</a> · <a href="/contact/">문의</a> · <a href="/privacy.html">개인정보처리방침</a></p><p>© 2026 연이음</p></footer>
+  </main>
+</body>
+</html>
